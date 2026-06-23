@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            background-color: #f7d6e0;
+            transition: background 0.5s ease;
+        }
+
+        /* КЛАССЫ ДЛЯ ПЕРЕКЛЮЧЕНИЯ СТРАНИЦ */
+        .page {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-sizing: border-box;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* === СТИЛИ СТРАНИЦЫ 1 (Love is...) === */
+        .love-card {
+            background: #fff;
+            border: 8px solid #ff4d6d;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-header {
+            font-size: 32px;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .card-sub {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .love-text {
+            font-size: 20px;
+            color: #4a4a4a;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .heart-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.05);
+            background: #ff758f;
+        }
+
+        /* Летающие фоновые элементы */
+        .floating-item {
+            position: absolute;
+            font-size: 40px;
+            cursor: pointer;
+            user-select: none;
+            animation: floatUp 4s ease-out forwards;
+            z-index: 5;
+            transition: transform 0.2s;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* === СТИЛИ СТРАНИЦЫ 2 (Поляна сердец) === */
+        .title-instructions {
+            text-align: center;
+            color: #ff4d6d;
+            padding: 30px 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+            z-index: 10;
+            pointer-events: none;
+            position: absolute;
+            top: 10px;
+        }
+
+        .clickable-heart {
+            position: absolute;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease, opacity 0.2s;
+            animation: gentlePulse 2s infinite ease-in-out alternate;
+            z-index: 20;
+        }
+
+        .clickable-heart:hover { transform: scale(1.3) !important; }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* Всплывающие мини-облачка */
+        .heart-toast {
+            position: absolute;
+            background: white;
+            color: #ff4d6d;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #ff4d6d;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 100;
+            animation: popUpAndFade 2.5s forwards ease-out;
+        }
+
+        @keyframes popUpAndFade {
+            0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+            15% { transform: translate(-50%, -40px) scale(1); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translate(-50%, -80px) scale(0.9); opacity: 0; }
+        }
+
+        /* Окно-поп-ап для первой страницы */
+        .message-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            border: 4px solid #ff4d6d;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 100;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+            transition: transform 0.3s ease;
+            max-width: 300px;
+        }
+        .message-popup.active { transform: translate(-50%, -50%) scale(1); }
+        .close-popup { margin-top: 15px; background: #ff4d6d; color: white; border: none; padding: 5px 15px; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <div class="love-card">
+            <div class="card-header">Love is...</div>
+            <div class="card-sub">и любить тебя каждую секунду</div>
+            <hr style="border: 1px dashed #ff4d6d; margin-bottom: 20px;">
+            
+            <p class="love-text">
+                Моя любимая, до нашей свадьбы осталось совсем немного. Ты — самое лучшее, что случилось в моей жизни. Этот сайт — маленькое напоминание о том, как сильно я тебя люблю.
+            </p>
+
+            <button class="heart-btn" onclick="navigateToPage2()">
+                ❤️ Нажми меня
+            </button>
+        </div>
+
+        <div class="message-popup" id="popup">
+            <div id="popupText">Милое слово</div>
+            <button class="close-popup" onclick="closePopup()">❤️</button>
+        </div>
+    </div>
+
+
+    <div id="page2" class="page">
+        <div class="title-instructions">
+            Каждое сердечко прячет мой секрет... Нажимай на них! ✨
+        </div>
+        </div>
+
+
+    <script>
+        // Тексты для поп-апов 1-й страницы (увеличенный список)
+        const sweetWords = [
+            "Ты — моя вселенная ✨",
+            "Твоя улыбка согревает меня 🥰",
+            "Не дождусь нашей свадьбы 13.08.2026 💍",
+            "Ты самая красивая в мире 🌸",
+            "Моё сердце бьется только ради тебя ❤️",
+            "Ты — лучшее, что со мной случалось 🌟",
+            "С тобой я чувствую себя самым счастливым на свете! 🕊️",
+            "Каждый день с тобой — это подарок судьбы 🎁",
+            "Обожаю засыпать и просыпаться, думая о тебе 💭",
+            "Твоя нежность делает меня сильнее 🧸",
+            "Ты — моя любовь, моя жизнь, моё будущее ♾️",
+            "Хочу дарить тебе радость каждую секунду ☀️"
+        ];
+
+        // Тексты для кликабельных сердечек 2-й страницы (очень много милых фраз)
+        const shortConfessions = [
+            "Ты моя радость! 🥰", "Люблю твой смех! 💖", "Ты вдохновляешь меня! 🌟",
+            "Моя будущая жена 💍", "Самая нежная 🌸", "Обожаю тебя! ❤️",
+            "Ты — моё всё! 🌎", "Лучшая на свете! 👑", "Скучаю каждую минуту ⏳",
+            "Ты моё солнышко ☀️", "Самая умная и милая 🦋", "Моё сердце — твое навсегда! 🔒",
+            "Целую твои мысли 💋", "Моё самое уютное место — твои объятия 🤗", "Обожаю твой голос 🎶",
+            "Ты совершенна! 💎", "Моя главная гордость — это ты 🥇", "Моя прекрасная леди 🌹",
+            "Люблю тебя до луны и обратно 🌙", "С тобой тепло даже в стужу 🔥", "Ты мой ангел 👼",
+            "Спасибо за твою заботу 🕊️", "Ты — моя родная душа 🧩", "Самая стильная и красивая 👠",
+            "Ты наполняешь мою жизнь смыслом 💖", "Для меня ты — идеал ✨", "Моя бесконечная любовь ♾️",
+            "Не могу наглядеться на тебя 😍", "Ты — моё сладкое чудо 🍬", "Крепко-крепко обнимаю тебя 🫂"
+        ];
+
+        const icons = ['❤️', '⭐', '☁️', '💖', '✨', '🎈', '🧸'];
+        
+        // Все виды милых романтичных эмодзи-стикеров для второй страницы
+        const heartTypes = [
+            '❤️', '💖', '💝', '💕', '💗', '💘', '💞', '💟', '💌', '❣️', 
+            '❤️‍🔥', '❤️‍🩹', '👩‍❤️‍👨', '🫶', '🧸', '🌸', '✨', '🌟', '🦄'
+        ];
+        
+        let backgroundInterval;
+        let heartSpawns = [];
+
+        // --- ЛОГИКА СТРАНЫ 1 ---
+        function startPage1Animation() {
+            backgroundInterval = setInterval(() => {
+                if(document.getElementById('page1').classList.contains('active')) {
+                    createFloatingItem();
+                }
+            }, 1200); // Чуть быстрее летят для красоты
+        }
+
+        function createFloatingItem() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            item.innerText = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 90 + 5 + 'vw';
+            const duration = Math.random() * 3 + 4; 
+            item.style.animationDuration = duration + 's';
+
+            item.addEventListener('click', () => {
+                document.getElementById('popupText').innerText = sweetWords[Math.floor(Math.random() * sweetWords.length)];
+                document.getElementById('popup').classList.add('active');
+                item.remove();
+            });
+
+            document.getElementById('page1').appendChild(item);
+            setTimeout(() => { item.remove(); }, duration * 1000);
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+        }
+
+        // --- ЛОГИКА СТРАНЫ 2 ---
+        function spawnHeart() {
+            if (!document.getElementById('page2').classList.contains('active')) return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('clickable-heart');
+            // Выбор из расширенного списка стикеров
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            const size = Math.random() * 25 + 35; // Размер от 35px до 60px
+            heart.style.fontSize = size + 'px';
+            heart.style.left = Math.random() * 85 + 5 + 'vw';
+            heart.style.top = Math.random() * 70 + 15 + 'vh';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+
+            heart.addEventListener('click', (e) => {
+                const text = shortConfessions[Math.floor(Math.random() * shortConfessions.length)];
+                createToast(text, e.clientX, e.clientY);
+                
+                heart.style.transform = 'scale(0)';
+                heart.style.opacity = '0';
+                
+                setTimeout(() => {
+                    heart.remove();
+                    spawnHeart();
+                }, 200);
+            });
+
+            document.getElementById('page2').appendChild(heart);
+            heartSpawns.push(heart);
+        }
+
+        function createToast(text, x, y) {
+            const toast = document.createElement('div');
+            toast.classList.add('heart-toast');
+            toast.innerText = text;
+            toast.style.left = x + 'px';
+            toast.style.top = y + 'px';
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 2500);
+        }
+
+        // --- НАВИГАЦИЯ ---
+        function navigateToPage2() {
+            clearInterval(backgroundInterval);
+            document.querySelectorAll('.floating-item').forEach(el => el.remove());
+            
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+            
+            document.body.style.background = "linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%)";
+
+            // Генерируем 30 разнообразных стикеров на весь экран
+            for (let i = 0; i < 30; i++) {
+                spawnHeart();
+            }
+        }
+
+        // Запуск при открытии сайта
+        startPage1Animation();
+    </script>
+</body>
+</html>
