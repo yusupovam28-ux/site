@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=no">
     <title>Для моей любимой ❤️</title>
     <style>
         body {
@@ -10,20 +10,28 @@
             padding: 0;
             font-family: 'Comic Sans MS', 'Arial', sans-serif;
             min-height: 100vh;
+            /* Фикс для мобильного Safari/Chrome, чтобы контент не уходил под панели браузера */
+            min-height: -webkit-fill-available; 
             overflow: hidden;
             background-color: #f7d6e0;
             transition: background 0.5s ease;
+            -webkit-tap-highlight-color: transparent; /* Убирает синюю рамку при тапе на телефоне */
+        }
+
+        html {
+            height: -webkit-fill-available;
         }
 
         /* КЛАССЫ ДЛЯ ПЕРЕКЛЮЧЕНИЯ СТРАНИЦ */
         .page {
             display: none;
             width: 100%;
-            min-height: 100vh;
+            height: 100vh;
             position: absolute;
             top: 0;
             left: 0;
             box-sizing: border-box;
+            padding: 20px;
         }
 
         .page.active {
@@ -36,19 +44,20 @@
         /* === СТИЛИ СТРАНИЦЫ 1 (Love is...) === */
         .love-card {
             background: #fff;
-            border: 8px solid #ff4d6d;
+            border: 6px solid #ff4d6d;
             border-radius: 20px;
-            padding: 30px;
-            width: 90%;
-            max-width: 450px;
+            padding: 25px 20px;
+            width: 100%;
+            max-width: 340px; /* Идеальный размер для узких экранов смартфонов */
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
             text-align: center;
             position: relative;
             z-index: 10;
+            box-sizing: border-box;
         }
 
         .card-header {
-            font-size: 32px;
+            font-size: 28px;
             color: #ff4d6d;
             font-weight: bold;
             margin-bottom: 5px;
@@ -56,24 +65,24 @@
         }
 
         .card-sub {
-            font-size: 16px;
+            font-size: 14px;
             color: #777;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .love-text {
-            font-size: 20px;
+            font-size: 17px;
             color: #4a4a4a;
             line-height: 1.5;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .heart-btn {
             background: #ff4d6d;
             color: white;
             border: none;
-            padding: 15px 35px;
-            font-size: 20px;
+            padding: 14px 30px;
+            font-size: 18px;
             font-weight: bold;
             border-radius: 50px;
             cursor: pointer;
@@ -84,24 +93,23 @@
             gap: 10px;
         }
 
-        .heart-btn:hover {
-            transform: scale(1.05);
-            background: #ff758f;
+        /* Анимация при нажатии пальцем на телефоне */
+        .heart-btn:active {
+            transform: scale(0.95);
         }
 
         /* Летающие фоновые элементы */
         .floating-item {
             position: absolute;
-            font-size: 40px;
+            font-size: 35px;
             cursor: pointer;
             user-select: none;
             animation: floatUp 4s ease-out forwards;
             z-index: 5;
-            transition: transform 0.2s;
         }
 
         @keyframes floatUp {
-            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
             10% { opacity: 1; }
             90% { opacity: 1; }
             100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
@@ -111,14 +119,16 @@
         .title-instructions {
             text-align: center;
             color: #ff4d6d;
-            padding: 30px 20px;
-            font-size: 24px;
+            padding: 0 20px;
+            font-size: 18px;
             font-weight: bold;
             text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
             z-index: 10;
             pointer-events: none;
             position: absolute;
-            top: 10px;
+            top: 40px; /* Красивый отступ сверху на смартфонах */
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .clickable-heart {
@@ -130,38 +140,36 @@
             z-index: 20;
         }
 
-        .clickable-heart:hover { transform: scale(1.3) !important; }
-
         @keyframes gentlePulse {
             0% { transform: scale(1); }
             100% { transform: scale(1.15); }
         }
 
-        /* Всплывающие мини-облачка */
+        /* Всплывающие мобильные мини-облачка */
         .heart-toast {
             position: absolute;
             background: white;
             color: #ff4d6d;
-            padding: 8px 15px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.15);
             border: 2px solid #ff4d6d;
             white-space: nowrap;
             pointer-events: none;
             z-index: 100;
-            animation: popUpAndFade 2.5s forwards ease-out;
+            animation: popUpAndFade 2.2s forwards ease-out;
         }
 
         @keyframes popUpAndFade {
-            0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+            0% { transform: translate(-50%, -10px) scale(0.6); opacity: 0; }
             15% { transform: translate(-50%, -40px) scale(1); opacity: 1; }
             80% { opacity: 1; }
-            100% { transform: translate(-50%, -80px) scale(0.9); opacity: 0; }
+            100% { transform: translate(-50%, -70px) scale(0.9); opacity: 0; }
         }
 
-        /* Окно-поп-ап для первой страницы */
+        /* Окно-поп-ап для первой страницы (адаптировано под телефон) */
         .message-popup {
             position: fixed;
             top: 50%;
@@ -174,13 +182,22 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             z-index: 100;
             text-align: center;
-            font-size: 18px;
+            font-size: 16px;
             color: #333;
             transition: transform 0.3s ease;
-            max-width: 300px;
+            width: 80%;
+            max-width: 280px;
         }
         .message-popup.active { transform: translate(-50%, -50%) scale(1); }
-        .close-popup { margin-top: 15px; background: #ff4d6d; color: white; border: none; padding: 5px 15px; border-radius: 10px; cursor: pointer; }
+        .close-popup { margin-top: 15px; background: #ff4d6d; color: white; border: none; padding: 6px 20px; border-radius: 10px; cursor: pointer; font-size: 16px; }
+
+        /* Специальные точечные правки для совсем маленьких экранов (например, iPhone SE) */
+        @media (max-width: 360px) {
+            .love-card { max-width: 290px; padding: 20px 15px; border-width: 5px; }
+            .card-header { font-size: 24px; }
+            .love-text { font-size: 15px; margin-bottom: 20px; }
+            .title-instructions { font-size: 16px; top: 25px; }
+        }
     </style>
 </head>
 <body>
@@ -188,8 +205,8 @@
     <div id="page1" class="page active">
         <div class="love-card">
             <div class="card-header">Love is...</div>
-            <div class="card-sub">и любить тебя каждую секунду</div>
-            <hr style="border: 1px dashed #ff4d6d; margin-bottom: 20px;">
+            <div class="card-sub">любить тебя каждую секунду</div>
+            <hr style="border: 1px dashed #ff4d6d; margin-bottom: 15px;">
             
             <p class="love-text">
                 Моя любимая, до нашей свадьбы осталось совсем немного. Ты — самое лучшее, что случилось в моей жизни. Этот сайт — маленькое напоминание о том, как сильно я тебя люблю.
@@ -202,7 +219,7 @@
 
         <div class="message-popup" id="popup">
             <div id="popupText">Милое слово</div>
-            <button class="close-popup" onclick="closePopup()">❤️</button>
+            <button class="close-popup" onclick="closePopup()">❤️ Сверхмило</button>
         </div>
     </div>
 
@@ -211,11 +228,10 @@
         <div class="title-instructions">
             Каждое сердечко прячет мой секрет... Нажимай на них! ✨
         </div>
-        </div>
+    </div>
 
 
     <script>
-        // Тексты для поп-апов 1-й страницы (увеличенный список)
         const sweetWords = [
             "Ты — моя вселенная ✨",
             "Твоя улыбка согревает меня 🥰",
@@ -231,7 +247,6 @@
             "Хочу дарить тебе радость каждую секунду ☀️"
         ];
 
-        // Тексты для кликабельных сердечек 2-й страницы (очень много милых фраз)
         const shortConfessions = [
             "Ты моя радость! 🥰", "Люблю твой смех! 💖", "Ты вдохновляешь меня! 🌟",
             "Моя будущая жена 💍", "Самая нежная 🌸", "Обожаю тебя! ❤️",
@@ -246,11 +261,9 @@
         ];
 
         const icons = ['❤️', '⭐', '☁️', '💖', '✨', '🎈', '🧸'];
-        
-        // Все виды милых романтичных эмодзи-стикеров для второй страницы
         const heartTypes = [
             '❤️', '💖', '💝', '💕', '💗', '💘', '💞', '💟', '💌', '❣️', 
-            '❤️‍🔥', '❤️‍🩹', '👩‍❤️‍👨', '🫶', '🧸', '🌸', '✨', '🌟', '🦄'
+            '❤️‍🔥', '❤️‍🩹', '🫶', '🧸', '🌸', '✨', '🌟'
         ];
         
         let backgroundInterval;
@@ -262,15 +275,15 @@
                 if(document.getElementById('page1').classList.contains('active')) {
                     createFloatingItem();
                 }
-            }, 1200); // Чуть быстрее летят для красоты
+            }, 1400);
         }
 
         function createFloatingItem() {
             const item = document.createElement('div');
             item.classList.add('floating-item');
             item.innerText = icons[Math.floor(Math.random() * icons.length)];
-            item.style.left = Math.random() * 90 + 5 + 'vw';
-            const duration = Math.random() * 3 + 4; 
+            item.style.left = Math.random() * 80 + 10 + 'vw'; /* Чтобы элементы не вылезали за края экрана смартфона */
+            const duration = Math.random() * 2 + 4; 
             item.style.animationDuration = duration + 's';
 
             item.addEventListener('click', () => {
@@ -293,18 +306,24 @@
 
             const heart = document.createElement('div');
             heart.classList.add('clickable-heart');
-            // Выбор из расширенного списка стикеров
             heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
             
-            const size = Math.random() * 25 + 35; // Размер от 35px до 60px
+            const size = Math.random() * 15 + 30; /* Чуть уменьшил размер для мобильных, чтобы помещалось больше */
             heart.style.fontSize = size + 'px';
-            heart.style.left = Math.random() * 85 + 5 + 'vw';
-            heart.style.top = Math.random() * 70 + 15 + 'vh';
+            heart.style.left = Math.random() * 80 + 10 + 'vw';
+            heart.style.top = Math.random() * 60 + 22 + 'vh'; /* Поправка зоны генерации под мобильный заголовок */
             heart.style.animationDelay = Math.random() * 2 + 's';
 
-            heart.addEventListener('click', (e) => {
+            // На телефонах 'touchstart' срабатывает быстрее, чем 'click'
+            const handlePress = (e) => {
+                e.preventDefault();
                 const text = shortConfessions[Math.floor(Math.random() * shortConfessions.length)];
-                createToast(text, e.clientX, e.clientY);
+                
+                // Извлекаем координаты тапа пальцем или клика мышкой
+                const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+                
+                createToast(text, clientX, clientY);
                 
                 heart.style.transform = 'scale(0)';
                 heart.style.opacity = '0';
@@ -313,7 +332,10 @@
                     heart.remove();
                     spawnHeart();
                 }, 200);
-            });
+            };
+
+            heart.addEventListener('click', handlePress);
+            heart.addEventListener('touchstart', handlePress, {passive: false});
 
             document.getElementById('page2').appendChild(heart);
             heartSpawns.push(heart);
@@ -326,7 +348,7 @@
             toast.style.left = x + 'px';
             toast.style.top = y + 'px';
             document.body.appendChild(toast);
-            setTimeout(() => { toast.remove(); }, 2500);
+            setTimeout(() => { toast.remove(); }, 2200);
         }
 
         // --- НАВИГАЦИЯ ---
@@ -339,8 +361,8 @@
             
             document.body.style.background = "linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%)";
 
-            // Генерируем 30 разнообразных стикеров на весь экран
-            for (let i = 0; i < 30; i++) {
+            // Генерируем 22 штуки — оптимальное число для экрана телефона
+            for (let i = 0; i < 22; i++) {
                 spawnHeart();
             }
         }
